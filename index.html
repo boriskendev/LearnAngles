@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angle Adventures - Learn Angles the Fun Way!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 Angle Adventures 🌟</h1>
+            <p>Learn about angles with fun activities!</p>
+            <div class="score">
+                <span>⭐ Score: <span id="score">0</span></span>
+            </div>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="learn">📚 Learn</button>
+            <button class="tab-btn" data-tab="draw">✏️ Draw Angles</button>
+            <button class="tab-btn" data-tab="guess">🎯 Guess Game</button>
+            <button class="tab-btn" data-tab="quiz">🏆 Quiz</button>
+        </nav>
+
+        <!-- Learn Tab -->
+        <div class="tab-content active" id="learn">
+            <h2>What are Angles?</h2>
+            <div class="info-card">
+                <p>An angle is formed when two lines meet at a point! Let's learn about different types of angles:</p>
+            </div>
+
+            <div class="angle-types">
+                <div class="angle-card" data-type="acute">
+                    <canvas width="120" height="120" class="angle-preview"></canvas>
+                    <h3>Acute Angle</h3>
+                    <p>Less than 90°</p>
+                    <div class="angle-range">0° - 90°</div>
+                </div>
+
+                <div class="angle-card" data-type="right">
+                    <canvas width="120" height="120" class="angle-preview"></canvas>
+                    <h3>Right Angle</h3>
+                    <p>Exactly 90°</p>
+                    <div class="angle-range">90°</div>
+                </div>
+
+                <div class="angle-card" data-type="obtuse">
+                    <canvas width="120" height="120" class="angle-preview"></canvas>
+                    <h3>Obtuse Angle</h3>
+                    <p>More than 90°</p>
+                    <div class="angle-range">90° - 180°</div>
+                </div>
+
+                <div class="angle-card" data-type="straight">
+                    <canvas width="120" height="120" class="angle-preview"></canvas>
+                    <h3>Straight Angle</h3>
+                    <p>A straight line</p>
+                    <div class="angle-range">180°</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Draw Tab -->
+        <div class="tab-content" id="draw">
+            <h2>Draw Your Own Angles!</h2>
+            <div class="draw-container">
+                <div class="canvas-container">
+                    <div class="canvas-stage">
+                        <canvas id="drawCanvas" width="600" height="400"></canvas>
+                        <div id="drawLockOverlay" class="lock-overlay" style="display: none;">
+                            Angle complete. Press "Clear" to draw another.
+                        </div>
+                    </div>
+                    <div class="angle-display">
+                        <span id="currentAngle">0°</span>
+                        <span id="angleType">Click to start drawing!</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="clearCanvas" class="btn btn-secondary">🗑️ Clear</button>
+                    <button id="helpBtn" class="btn btn-info">❓ Help</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guess Game Tab -->
+        <div class="tab-content" id="guess">
+            <h2>Guess the Angle!</h2>
+            <div class="game-container">
+                <div class="game-canvas-container">
+                    <canvas id="gameCanvas" width="400" height="300"></canvas>
+                </div>
+                <div class="game-controls">
+                    <h3>What type of angle is this?</h3>
+                    <div class="guess-buttons">
+                        <button class="guess-btn" data-answer="acute">Acute</button>
+                        <button class="guess-btn" data-answer="right">Right</button>
+                        <button class="guess-btn" data-answer="obtuse">Obtuse</button>
+                        <button class="guess-btn" data-answer="straight">Straight</button>
+                    </div>
+                    <div class="feedback" id="gameFeedback"></div>
+                    <button id="nextAngle" class="btn btn-primary">Next Angle ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Tab -->
+        <div class="tab-content" id="quiz">
+            <h2>Angle Master Quiz!</h2>
+            <div class="quiz-container">
+                <div class="question-counter">
+                    <span>Question <span id="questionNum">1</span> of <span id="totalQuestions">5</span></span>
+                </div>
+                <div class="quiz-question">
+                    <h3 id="quizQuestion">Loading question...</h3>
+                    <div class="quiz-canvas-container">
+                        <canvas id="quizCanvas" width="300" height="200"></canvas>
+                    </div>
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div class="quiz-controls">
+                    <button id="submitAnswer" class="btn btn-primary">Submit Answer</button>
+                    <button id="nextQuestion" class="btn btn-secondary" style="display: none;">Next Question</button>
+                    <button id="restartQuiz" class="btn btn-success" style="display: none;">Try Again</button>
+                </div>
+                <div class="quiz-results" id="quizResults" style="display: none;">
+                    <h3>Quiz Complete! 🎉</h3>
+                    <p>Your Score: <span id="finalScore">0</span>/5</p>
+                    <button id="restartQuizAnytime" class="btn btn-info">🔄 Restart Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
